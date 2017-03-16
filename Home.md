@@ -33,3 +33,38 @@ var result = xQuery.SelectCell<string>("select 'asd';");
 var result = xQuery.SelectCell<long>("select 100;");
 var result = xQuery.SelectCell<double>("select 1.23;");
 ```
+
+* Pass arguments
+```
+var xQuery = new XQuery(XDatabaseType.Sqlite);
+xQuery.ConnectionString = "Data Source=:memory:";
+var result = xQuery.SelectTable("select * from table where field1=@value;",
+    xQuery.AddParameter("@value", "exact value"));
+```
+
+* Change data
+```
+var xQuery = new XQuery(XDatabaseType.Sqlite);
+xQuery.ConnectionString = "Data Source=:memory:";
+var result = xQuery.ChangeData("update table set field1=@value1",
+    xQuery.AddParameter("@value1", "new value"));
+if (result >= XResult.ChangesApplied)
+   Console.WriteLine("Updated!");
+```
+
+* Transactions
+```
+var xQuery = new XQuery(XDatabaseType.Sqlite);
+xQuery.ConnectionString = "Data Source=:memory:";
+xQuery.BeginTransaction();
+// Make some changes
+xQuery.CommitTransaction();
+```
+
+* Work with Binary data
+```
+var xQuery = new XQuery(XDatabaseType.Sqlite);
+xQuery.ConnectionString = "Data Source=:memory:";
+xQuery.PutFile("image.png", "insert into table (image) values (@image);", "@image");
+xQuery.GetBinaryAsImage("select image from table limit 1;");
+```
